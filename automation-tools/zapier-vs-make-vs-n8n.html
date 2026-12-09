@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapier vs Make vs n8n: Pricing, Learning Curve, and Self-Hosting Compared (2026)</title>
+<meta name="description" content="A primary-source comparison of Zapier, Make, and n8n: current pricing tiers, learning curve, and self-hosting options, with sources cited and last-checked date.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.7;color:#222}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left;vertical-align:top}
+th{background:#f7f7f7}
+a{color:#0b5fff}
+code{background:#f2f2f2;padding:.1rem .3rem;border-radius:3px}
+.note{background:#fff8e1;border:1px solid #f0d98c;border-radius:6px;padding:.75rem 1rem;font-size:.92rem}
+footer{margin-top:3rem;font-size:.85rem;color:#666}
+</style>
+</head>
+<body>
+<p><a href="./index.html">&larr; Automation Tools Compared</a></p>
+<h1>Zapier vs Make vs n8n: Pricing, Learning Curve, and Self-Hosting Compared</h1>
+<p><em>Last checked: 2026-12-09.</em> Prices and plan limits on these platforms change often. We checked each vendor's official pricing page on the date above and link to them below — verify current numbers there before you buy.</p>
+
+<h2>Short answer</h2>
+<ul>
+<li><strong>Zapier</strong>: easiest to learn, biggest app library, most expensive per task once you're past the free tier.</li>
+<li><strong>Make</strong>: more powerful visual builder (branching, loops, data stores) at a lower price than Zapier for the same volume, but a steeper learning curve.</li>
+<li><strong>n8n</strong>: the only one of the three with a genuinely free self-hosted option (you run it on your own server); n8n Cloud itself has no permanent free tier, only a trial. Best fit if you're comfortable with a bit of DevOps or want full data control.</li>
+</ul>
+
+<h2>Pricing (official pages, checked 2026-12-09)</h2>
+
+<h3>Zapier</h3>
+<table>
+<tr><th>Plan</th><th>Tasks/mo</th><th>Monthly price</th><th>Annual price (per mo)</th></tr>
+<tr><td>Free</td><td>100</td><td>$0</td><td>—</td></tr>
+<tr><td>Professional</td><td>750</td><td>$29.99</td><td>$19.99</td></tr>
+<tr><td>Professional</td><td>2,000</td><td>$73.50</td><td>$49.00</td></tr>
+<tr><td>Team</td><td>2,000</td><td>$103.50</td><td>$69.00</td></tr>
+<tr><td>Professional</td><td>10,000</td><td>$193.50</td><td>$129.00</td></tr>
+<tr><td>Team</td><td>10,000</td><td>$253.50</td><td>$169.00</td></tr>
+</table>
+<p>The Free plan is limited to 2-step Zaps, 15-minute polling, no premium apps, and no webhooks. Only successful actions consume tasks — triggers and built-in tools (Filter, Formatter, Paths) don't count, but some steps cost more than 1 task. Overage pricing is 2.5x the base rate on monthly plans, 1.25x on annual. Source: <a href="https://zapier.com/pricing" rel="nofollow noopener" target="_blank">zapier.com/pricing</a>.</p>
+
+<h3>Make</h3>
+<p>Make bills by "credits" (most actions = 1 credit; the Router and error-handler modules are free). The Free plan includes 1,000 credits/month. Paid tiers are named Core, Pro, and Teams, with Enterprise custom-priced above that — but we could not read exact per-tier prices off the live page on the check date (the pricing cards require JavaScript rendering). Make also runs a Startup Program offering up to 6 months of the Teams plan free, then 50% off for 3 months.</p>
+<p class="note">We're not going to repeat secondhand numbers from other blogs here, because they disagreed with each other when we checked. Confirm current Core/Pro/Teams prices directly at <a href="https://www.make.com/en/pricing" rel="nofollow noopener" target="_blank">make.com/en/pricing</a> before deciding.</p>
+
+<h3>n8n</h3>
+<table>
+<tr><th>Plan</th><th>Executions/mo</th><th>Price (annual billing)</th><th>Notes</th></tr>
+<tr><td>Cloud trial</td><td>1,000</td><td>Free, no card</td><td>No permanent free Cloud plan</td></tr>
+<tr><td>Starter (Cloud)</td><td>2,500</td><td>€20/mo</td><td>1 shared project, 5 concurrent executions</td></tr>
+<tr><td>Pro (Cloud)</td><td>10,000</td><td>€50/mo</td><td>3 shared projects, up to 50 concurrent</td></tr>
+<tr><td>Business</td><td>40,000</td><td>€667/mo</td><td>Self-hosted only, SSO/LDAP, queue mode</td></tr>
+<tr><td>Self-hosted Community</td><td>Unlimited</td><td>$0 (software) + your server cost</td><td>You run it; no n8n hosting fee</td></tr>
+</table>
+<p>Annual billing saves 17% versus monthly on Cloud plans. Business-tier and Enterprise features require a license key even when self-hosted. Source: <a href="https://n8n.io/pricing/" rel="nofollow noopener" target="_blank">n8n.io/pricing</a>.</p>
+
+<h2>Learning curve</h2>
+<p><strong>Zapier</strong> is built for non-technical users: pick a trigger app, pick an action app, map fields. Multi-step logic (paths, loops) exists but is intentionally limited compared to the others.</p>
+<p><strong>Make</strong> uses a visual canvas with branching routers, iterators, and aggregators — more powerful than Zapier's linear Zaps, but you have to understand the flow-of-data model before anything non-trivial works.</p>
+<p><strong>n8n</strong> is the most developer-leaning: you can drop in actual JavaScript/Python code nodes, call any HTTP API without a pre-built "app" integration, and inspect the full JSON payload at every step. That power comes with the steepest curve of the three if you've never worked with JSON or basic scripting.</p>
+
+<h2>Self-hosting</h2>
+<p>Only n8n offers a genuinely free self-hosted path: the Community edition is open source and runs on your own server (a $5–20/month VPS is a common starting point), with unlimited workflow executions and no n8n software fee. Zapier and Make are cloud-only SaaS — there is no self-hosted option for either.</p>
+
+<h2>Which should you pick?</h2>
+<ul>
+<li>Non-technical team, need it working today, low volume: <strong>Zapier Free or Professional</strong>.</li>
+<li>Need branching/loop logic at lower cost per task than Zapier, comfortable with a steeper learning curve: <strong>Make</strong>.</li>
+<li>Want full control of your data, comfortable running a small server, or need to call APIs with no pre-built connector: <strong>n8n self-hosted</strong>.</li>
+<li>High volume where per-task SaaS pricing gets expensive and you don't want to self-host: compare n8n Cloud Pro/Business against Zapier Team and Make Teams at your actual monthly volume — the cheapest option changes with volume, not brand.</li>
+</ul>
+
+<p class="note">Disclosure: this article may be updated to include affiliate links to Zapier, Make, or n8n if we join their partner programs. As of the publish date above, no affiliate links are active on this page.</p>
+
+<footer>
+<p>Published by Honoka Software. Prices checked directly against each vendor's official pricing page on 2026-12-09; they change without notice — always confirm on the vendor's site before purchasing.</p>
+<p><a href="./index.html">&larr; Back to Automation Tools Compared</a></p>
+</footer>
+</body>
+</html>
