@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calling Claude or GPT from Zapier, Make, or n8n: What's Actually Built In (2026)</title>
+<meta name="description" content="A primary-source look at how Zapier, Make, and n8n let you call an LLM inside a workflow — single-call actions vs full tool-using agents, and whether you need your own API key.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.7;color:#222}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left;vertical-align:top}
+th{background:#f7f7f7}
+a{color:#0b5fff}
+code{background:#f2f2f2;padding:.1rem .3rem;border-radius:3px}
+.note{background:#fff8e1;border:1px solid #f0d98c;border-radius:6px;padding:.75rem 1rem;font-size:.92rem}
+footer{margin-top:3rem;font-size:.85rem;color:#666}
+</style>
+</head>
+<body>
+<p><a href="./index.html">&larr; Automation Tools Compared</a></p>
+<h1>Calling Claude or GPT from Zapier, Make, or n8n: What's Actually Built In</h1>
+<p><em>Last checked: 2026-12-09.</em> We wanted to know what "add AI to your automation" actually means on each platform today — a single prompt-in/text-out step, or a tool-using agent that can call other steps on its own. This is sourced from each vendor's own integration/docs pages, linked below. We are not affiliated with any of the three platforms (see disclosure at the bottom).</p>
+
+<h2>Short answer</h2>
+<table>
+<tr><th>Platform</th><th>What it's called</th><th>Single call or agent?</th><th>API key needed?</th></tr>
+<tr><td>Zapier</td><td>AI by Zapier</td><td>Single call ("Analyze and Return Data"). An agentic variant exists only as an admin on/off switch, not a usable action.</td><td>No — GPT-4o mini is included free; you can swap in your own OpenAI/Anthropic/Google/Azure key.</td></tr>
+<tr><td>Make</td><td>OpenAI app / Anthropic (Claude) app</td><td>Single call per module (dozens of specific actions), chained manually with Make's own scenario logic.</td><td>Yes, your own account connection to OpenAI or Anthropic.</td></tr>
+<tr><td>n8n</td><td>AI Agent node (LangChain-based) + Chat Model sub-nodes</td><td>Both — "Basic LLM Chain" for a single call, "AI Agent" for a model that picks its own tools and can loop.</td><td>Yes (self-hosted) — n8n Cloud alone offers a "Gateway credits" option instead of your own key.</td></tr>
+</table>
+
+<h2>Zapier: AI by Zapier</h2>
+<p>Zapier's AI integration is a single app called <strong>AI by Zapier</strong>, with its main action named "Analyze and Return Data." The app's own page describes it as able to summarize, classify, extract, or generate data, optionally pointed at "tools and knowledge sources." There is also an action literally named "Analyze and Return Data (Agentic – Tools &amp; Knowledge)" — but per Zapier's own description, this version "does nothing and must not be added to a Zap"; it exists purely so a workspace admin can disable agentic behavior for the team. In practice, that means today AI by Zapier is a single prompt-in/text-out step, not an autonomous agent.</p>
+<p>Two more actions round out the app: "Extract Content From URL" and "Search Content Across URLs."</p>
+<p>On API keys: Zapier bundles GPT-4o mini for free use inside AI by Zapier. If you want a specific model — including Claude — you connect your own OpenAI, Anthropic, Google AI Studio, or Azure OpenAI account. We could not confirm a separate, standalone "Anthropic" app in Zapier's directory (the URL we'd expect, zapier.com/apps/anthropic/integrations, returned a 404); Claude access goes through AI by Zapier's model picker instead.</p>
+<p class="note">Source: <a href="https://zapier.com/apps/ai/integrations" target="_blank" rel="noopener">zapier.com/apps/ai/integrations</a>.</p>
+
+<h2>Make: separate OpenAI and Anthropic (Claude) apps</h2>
+<p>Make takes a different shape: instead of one unified "AI" app, it has dedicated modules per provider. The OpenAI app module lists over 30 actions (e.g. "Analyze images (Vision)," "Create a batch," "Create a vector store or add files"). The Anthropic (Claude) app module lists 17 actions, including "Create a Prompt," "Create a session," and "Create a Skill," with a mention of running "message batches." Neither page we read stated outright whether Make supplies a shared API key or requires your own — in our experience with Make's other third-party app modules, you connect your own account credentials per app, but we did not find that stated explicitly for OpenAI/Anthropic specifically, so treat that as the Make norm rather than a confirmed fact for these two apps.</p>
+<p>Because each action is its own discrete module, building an "agent" in Make means wiring the LLM call into Make's own router/iterator logic yourself — there's no single "Agent" node that decides what to call next, unlike n8n.</p>
+<p class="note">Sources: <a href="https://www.make.com/en/integrations/openai-gpt-3" target="_blank" rel="noopener">make.com/en/integrations/openai-gpt-3</a>, <a href="https://www.make.com/en/integrations/anthropic-claude" target="_blank" rel="noopener">make.com/en/integrations/anthropic-claude</a>.</p>
+
+<h2>n8n: LangChain-based nodes, including a real agent</h2>
+<p>n8n's docs describe this as its most built-out AI story of the three. There are two "root" node types: <strong>Basic LLM Chain</strong> (one prompt in, one response out) and <strong>AI Agent</strong>, which n8n's own docs say "uses a language model to determine which actions to take" and "can interact with other agents and tools." The model itself plugs in as a sub-node — <strong>OpenAI Chat Model</strong> or <strong>Anthropic Chat Model</strong> — separate from the agent logic, so swapping Claude for GPT is a matter of swapping that one sub-node.</p>
+<p>Tool sub-nodes let the Agent call other n8n workflows ("Call n8n Workflow Tool") or run arbitrary code ("Custom Code Tool"), and a Memory sub-node attaches only to the AI Agent node, not to the plain Chain. OpenAI's own built-in tools (web search, file search, code interpreter) are documented as working only inside AI Agent, not Basic LLM Chain.</p>
+<p>On API keys: the OpenAI Chat Model docs mention that on <strong>n8n Cloud</strong> you can pick "Use Gateway credits" instead of supplying your own OpenAI key. That option is documented specifically for Cloud; we did not find an equivalent for self-hosted n8n, so if you're self-hosting (see our <a href="./self-hosting-n8n.html">self-hosting guide</a>), plan on bringing your own OpenAI/Anthropic API key and paying that provider directly.</p>
+<p class="note">Sources: <a href="https://docs.n8n.io/advanced-ai/" target="_blank" rel="noopener">docs.n8n.io/advanced-ai</a> and n8n's cluster-node docs for the OpenAI and Anthropic Chat Model sub-nodes.</p>
+
+<h2>Which one to pick</h2>
+<ul>
+<li><strong>Want the fastest "add AI to one step" with zero setup:</strong> Zapier's AI by Zapier — it works out of the box with a bundled model, no API key required.</li>
+<li><strong>Want full control over which specific OpenAI/Anthropic features you call (vision, batches, vector stores):</strong> Make's per-provider apps expose the most granular, provider-specific actions of the three.</li>
+<li><strong>Want a model that can decide which tool to use next, loop, and call other workflows on its own:</strong> n8n's AI Agent node is the only one of the three that's actually built as an agent rather than a single call — but bring your own API key if self-hosting.</li>
+</ul>
+
+<p class="note">Disclosure: this article may be updated to include affiliate links if we join a platform's partner program. As of the publish date above, no affiliate links are active on this page.</p>
+
+<footer>
+<p>Published by Honoka Software. Sourced from zapier.com/apps/ai/integrations, make.com/en/integrations/openai-gpt-3, make.com/en/integrations/anthropic-claude, and docs.n8n.io/advanced-ai (plus linked sub-node docs), checked 2026-12-09. Vendor docs change without notice — verify on the source before relying on them.</p>
+<p><a href="./index.html">&larr; Back to Automation Tools Compared</a></p>
+</footer>
+</body>
+</html>
