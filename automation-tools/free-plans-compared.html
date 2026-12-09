@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Plans Compared: Zapier vs Make vs n8n vs Pabbly Connect vs Albato (2026)</title>
+<meta name="description" content="What you actually get on the free tier of Zapier, Make, n8n, Pabbly Connect, and Albato in 2026 — task/step limits, polling speed, and whether a card is required, sourced from each vendor's own pricing page.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.7;color:#222}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left;vertical-align:top}
+th{background:#f7f7f7}
+a{color:#0b5fff}
+code{background:#f2f2f2;padding:.1rem .3rem;border-radius:3px}
+.note{background:#fff8e1;border:1px solid #f0d98c;border-radius:6px;padding:.75rem 1rem;font-size:.92rem}
+footer{margin-top:3rem;font-size:.85rem;color:#666}
+ol li, ul li{margin:.4rem 0}
+</style>
+</head>
+<body>
+<p><a href="./index.html">&larr; Automation Tools Compared</a></p>
+<h1>Free Plans Compared: Zapier vs Make vs n8n vs Pabbly Connect vs Albato</h1>
+<p><em>Last checked: 2026-12-10.</em> "Free plan" means very different things across these five tools — some cap you at 100 actions a month, others cap the number of steps per workflow instead of volume, and one of the five has no permanent free cloud tier at all. Numbers below are read directly off each vendor's current pricing page; always confirm on the vendor's site before relying on them.</p>
+
+<h2>Quick comparison</h2>
+<table>
+<tr><th>Tool</th><th>Monthly volume cap</th><th>Steps per workflow</th><th>Active workflows</th><th>Update/poll speed</th><th>Card required?</th></tr>
+<tr><td>Zapier</td><td>100 tasks</td><td>2 steps</td><td>Unlimited (within task cap)</td><td>15 min</td><td>No</td></tr>
+<tr><td>Make</td><td>1,000 operations</td><td>Not separately capped</td><td>2 active scenarios</td><td>Varies by trigger</td><td>No</td></tr>
+<tr><td>n8n</td><td>No permanent free Cloud plan (1,000-execution trial only)</td><td>Unlimited if self-hosted</td><td>Unlimited if self-hosted</td><td>N/A (self-hosted = your server)</td><td>No, for self-hosted Community edition</td></tr>
+<tr><td>Pabbly Connect</td><td>100 tasks</td><td>Not separately capped</td><td>2 workflows</td><td>Not specified on free tier</td><td>Not confirmed</td></tr>
+<tr><td>Albato</td><td>100 transactions</td><td>2 steps per automation</td><td>5 active automations</td><td>15 min</td><td>Not confirmed</td></tr>
+</table>
+<p class="note">"Operations," "tasks," and "transactions" are each vendor's own unit and are not directly interchangeable — a single Zapier "task" is roughly one successful action, while Make "operations" and Albato "transactions" are counted similarly but not identically. Don't assume 100 on one platform buys the same amount of automation as 100 on another.</p>
+
+<h2>Zapier Free</h2>
+<p>100 tasks/month, Zaps limited to 2 steps (trigger + 1 action), 15-minute polling instead of instant triggers, no premium app connectors, no webhooks. See our full <a href="./zapier-vs-make-vs-n8n.html">Zapier vs Make vs n8n pricing breakdown</a> for paid tiers. Source: <a href="https://zapier.com/pricing" rel="nofollow noopener" target="_blank">zapier.com/pricing</a>.</p>
+
+<h2>Make Free</h2>
+<p>1,000 operations/month, up to 2 active scenarios at a time. Make's pricing cards did not render exact step-count limits for the free tier when we checked directly (JavaScript-rendered). Source: <a href="https://www.make.com/en/pricing" rel="nofollow noopener" target="_blank">make.com/en/pricing</a>.</p>
+
+<h2>n8n: no permanent free Cloud plan</h2>
+<p>n8n Cloud only offers a 1,000-execution trial, not an ongoing free tier. The only genuinely free, ongoing option is self-hosting the open-source Community edition yourself (unlimited executions, $0 software cost, you pay for your own server). See our <a href="./self-hosting-n8n.html">self-hosting guide</a> for what that actually involves.</p>
+
+<h2>Pabbly Connect Free</h2>
+<p>100 tasks/month across 2 workflows. Unusually among this list, Pabbly's paid tiers are priced as a fixed monthly fee regardless of how many different apps you connect, rather than charging more for "premium" integrations. Source: <code>pabbly.com/connect/pricing</code>, as cited in our <a href="./zapier-alternatives.html">Zapier alternatives roundup</a>.</p>
+
+<h2>Albato Free</h2>
+<p>100 transactions/month, 5 active automations, 2 steps per automation, unlimited app connections, 15-minute automation update interval, 7-day execution log retention, 1 team seat. The pricing page's Free card does not explicitly label the 100-transaction limit as monthly, and does not state whether a credit card is required to sign up. The cheapest paid tier (Pro) starts around $15&ndash;22/month for 1,000 transactions with unlimited automations and steps, scaling up to 2M transactions with a slider; the page showed two different trial lengths (7 days on the plan card, 14 days in its FAQ) that we could not reconcile. Source: <a href="https://albato.com/automate?fpr=honoka-c7e956">albato.com/pricing</a> (affiliate link; we earn a commission if you sign up for a paid plan).</p>
+
+<h2>Which free plan should you actually start with?</h2>
+<ul>
+<li>Want the most "actions" for $0 and don't need more than 2 steps: <strong>Make</strong> (1,000 operations beats the others' 100).</li>
+<li>Need more than 2 steps in a single workflow without paying: <strong>n8n self-hosted</strong> is the only option with no step cap, at the cost of running your own server.</li>
+<li>Want zero DevOps and don't mind the 100-task ceiling while you test an idea: <strong>Zapier, Pabbly Connect, or Albato</strong> are comparable; pick based on which apps you need to connect (see our <a href="./zapier-alternatives.html">alternatives comparison</a>) rather than the free-tier numbers alone, since you'll likely outgrow all of them at 100/month.</li>
+</ul>
+
+<p class="note">Disclosure: this page contains one affiliate link (Albato) from a program we're enrolled in; commission only applies to paid-plan signups, not free-plan signups. No other affiliate links are active on this page as of the publish date above.</p>
+
+<footer>
+<p>Published by Honoka Software. Figures checked directly against each vendor's official pricing page on 2026-12-10; free-plan limits change without notice &mdash; always confirm on the vendor's site before relying on them.</p>
+<p><a href="./index.html">&larr; Back to Automation Tools Compared</a></p>
+</footer>
+</body>
+</html>
