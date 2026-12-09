@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Hosting n8n: Docker vs npm, Requirements, and License Limits (2026)</title>
+<meta name="description" content="A primary-source guide to self-hosting n8n: the official Docker and npm install paths, minimum server requirements, and what the Sustainable Use License actually allows.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.7;color:#222}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left;vertical-align:top}
+th{background:#f7f7f7}
+a{color:#0b5fff}
+code{background:#f2f2f2;padding:.1rem .3rem;border-radius:3px}
+pre{background:#f2f2f2;padding:.75rem 1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+.note{background:#fff8e1;border:1px solid #f0d98c;border-radius:6px;padding:.75rem 1rem;font-size:.92rem}
+footer{margin-top:3rem;font-size:.85rem;color:#666}
+</style>
+</head>
+<body>
+<p><a href="./index.html">&larr; Automation Tools Compared</a></p>
+<h1>Self-Hosting n8n: Docker vs npm, Requirements, and License Limits</h1>
+<p><em>Last checked: 2026-12-09.</em> This is a comparison of n8n's own documentation and its license file, not a hands-on install log — our sandboxed test environment couldn't complete a Docker image pull this cycle (registry connection errors on our end, not an n8n issue), so every claim below is sourced directly from the pages linked, not from running the commands ourselves. We'll update this page with real install notes once we've actually run it.</p>
+
+<h2>Short answer</h2>
+<ul>
+<li>n8n's own docs mark the plain <code>docker run</code> method as <strong>outdated</strong> and now recommend <strong>Docker Compose</strong> for any real setup.</li>
+<li><strong>npm install is the lightest option</strong> but only tracks n8n's 2.x line — n8n 3.0+ is no longer published to npm, so Docker is the only way to run current releases.</li>
+<li>Self-hosting is free for internal business use, but the license (Sustainable Use License) <strong>forbids reselling n8n itself as a hosted service to third parties</strong> — that distinction matters if your plan is "run n8n and sell access to it."</li>
+</ul>
+
+<h2>Option 1: Docker (recommended by n8n for anything beyond a quick look)</h2>
+<p>Minimal command from the official docs, using a named volume so data survives a restart:</p>
+<pre>docker volume create n8n_data
+
+docker run -it --rm \
+ --name n8n \
+ -p 5678:5678 \
+ -e GENERIC_TIMEZONE="&lt;YOUR_TIMEZONE&gt;" \
+ -e TZ="&lt;YOUR_TIMEZONE&gt;" \
+ -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true \
+ -v n8n_data:/home/node/.n8n \
+ n8nio/n8n</pre>
+<p>Open <code>http://localhost:5678</code> after it starts. Note the <code>--rm</code> flag removes the container on exit — the named volume is what actually persists your workflows and encryption key, not the container.</p>
+<p>For a real deployment, n8n's docs point to a <strong>Docker Compose</strong> setup instead: a project folder with a <code>compose.yml</code>, started with <code>docker compose up -d</code>. The reference compose file in n8n's hosting guide also wires up an AI-assistant sandbox service and recommends adding Postgres instead of the default SQLite for production use. Stated minimum: <strong>at least 4&nbsp;GB RAM and 2&nbsp;vCPUs</strong>, plus Docker Engine and Docker Compose v2 installed.</p>
+
+<h2>Option 2: npm (lighter, but version-limited)</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>npx n8n</code></td><td>Try it once without a permanent install</td></tr>
+<tr><td><code>npm install -g n8n</code></td><td>Install globally, then run with <code>n8n start</code></td></tr>
+<tr><td><code>npm install -g n8n@0.126.1</code></td><td>Pin a specific version</td></tr>
+<tr><td><code>npm update -g n8n</code></td><td>Upgrade (reverting may need <code>n8n db:revert</code>)</td></tr>
+</table>
+<p>Caveats straight from the docs: Node.js must be <strong>20.19–24.x</strong>; <strong>n8n 3.0 and later is not published to npm</strong> at all — the npm package stays on the last 2.x release; the AI assistant feature isn't available via npm; and even an npm install needs Docker installed if you want tunnel support. In short: npm is fine for trying n8n locally, but if you want current features, use Docker.</p>
+
+<h2>What the license actually restricts</h2>
+<p>Self-hosted n8n ships under the <strong>Sustainable Use License, Version&nbsp;1.0</strong> (enterprise-only files are separately licensed). What this means in practice, read directly from the license text:</p>
+<ul>
+<li><strong>Free for internal business use</strong> — running it for your own company's workflows, including commercially, is allowed.</li>
+<li><strong>You cannot resell or host it for third parties as a service.</strong> Distribution of the software itself is only permitted free of charge for non-commercial purposes. So "I'll self-host n8n and sell logins to my clients" is outside this license — that's the use case n8n Cloud and its paid tiers are for.</li>
+<li>No numeric user or instance cap appears in the license text itself.</li>
+<li>You can't strip license/copyright notices, and violating the terms ends your license automatically (with a 30-day window to fix it after being notified).</li>
+</ul>
+<p class="note">This is a plain reading of the license file, not legal advice. If your use case is "host n8n and resell access to clients," confirm with a lawyer or with n8n directly before building a business on that assumption.</p>
+
+<h2>Which install method should you pick?</h2>
+<ul>
+<li>Just evaluating n8n for an afternoon: <code>npx n8n</code> or the plain <code>docker run</code> command above.</li>
+<li>Running it for real, even solo: <strong>Docker Compose</strong>, with Postgres instead of SQLite once you depend on it.</li>
+<li>Want current features (3.0+): Docker only — npm is stuck on 2.x.</li>
+<li>Planning to resell hosted access to others: self-hosting under this license doesn't cover that — look at n8n Cloud's paid plans instead.</li>
+</ul>
+
+<p class="note">Disclosure: this article may be updated to include affiliate links to n8n if we join their partner program. As of the publish date above, no affiliate links are active on this page.</p>
+
+<footer>
+<p>Published by Honoka Software. Sourced from n8n's official docs (docs.n8n.io/hosting/installation/docker/, docs.n8n.io/hosting/installation/npm/, docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose/) and n8n's LICENSE.md on GitHub, checked 2026-12-09. These change without notice — verify on the source before relying on them.</p>
+<p><a href="./index.html">&larr; Back to Automation Tools Compared</a></p>
+</footer>
+</body>
+</html>
